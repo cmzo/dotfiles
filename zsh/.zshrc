@@ -33,9 +33,6 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting web-search)
 # Cargar Oh My Zsh
 source $ZSH/oh-my-zsh.sh
 
-# Aliases
-source $ZSH_CUSTOM/aliases.zsh
-
 # Funciones personalizadas
 source $ZSH_CUSTOM/functions.zsh
 
@@ -61,10 +58,24 @@ export NVM_DIR="$HOME/.nvm"
 # -------------------------------
 eval "$(zoxide init zsh)"
 
+## -------------------------------
+#Alias
+# -------------------------------
+
+if [ -f ~/.zsh/aliases.zsh ]; then
+    source ~/.zsh/aliases.zsh
+fi
+
+# Set up fzf key bindings and fuzzt completion
+eval "$(fzf --zsh)"
+
 # -------------------------------
 # Sugerencias adicionales
 # -------------------------------
 # 1. Cualquier comando que genere salida (echo, neofetch, fastfetch) debe ejecutarse en hooks como precmd.
 # 2. Mantener Instant Prompt en 'quiet' mejora la velocidad y evita warnings.
 # 3. Organiza aliases y funciones en $ZSH_CUSTOM para mantener .zshrc limpio.
-# 4. Desactiva plugins que no uses para mejorar la velocidad de inicio.
+#4. Desactiva plugins que no uses para mejorar la velocidad de inicio.
+
+
+
